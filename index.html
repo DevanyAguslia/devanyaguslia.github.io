@@ -4,904 +4,767 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Devany Aguslia - Portfolio</title>
+    <title>Devany Aguslia — Portfolio</title>
+    <meta name="description"
+        content="Devany Aguslia — Information Technology student, web developer, software engineer and AI/ML engineer based in Jakarta, Indonesia.">
+    <meta name="theme-color" content="#07060d">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://unpkg.com/boxicons/css/boxicons.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./js/vendor/three.module.min.js",
+            "three/addons/": "./js/vendor/addons/"
+        }
+    }
+    </script>
 </head>
 
-<body>
+<body class="is-loading">
+    <!-- Loader -->
+    <div class="loader" id="loader" aria-hidden="true">
+        <div class="loader-inner">
+            <span class="loader-name">Devany Aguslia</span>
+            <div class="loader-bar"><span id="loader-progress"></span></div>
+        </div>
+    </div>
+
+    <!-- 3D canvas (fixed, behind content) -->
+    <canvas id="webgl" aria-hidden="true"></canvas>
+    <div class="screen-wipe" id="screen-wipe" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- Custom cursor (desktop only) -->
+    <div class="cursor" id="cursor" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+    <!-- Exit button for the zoomed laptop screen -->
+    <button class="screen-close" id="screen-close" type="button" aria-label="Exit screen zoom">
+        <i class="fas fa-xmark"></i> <span>Exit zoom</span><kbd>Esc</kbd>
+    </button>
+
     <!-- Header -->
-    <header class="header">
-        <a href="#home" class="logo">Devany Aguslia</a>
-        <i class='bx bx-menu' id="menu-icon"></i>
-        <nav class="navbar-nav">
-            <a href="#home" class="active">Home</a>
-            <a href="#education">Education</a>
+    <header class="header" id="header">
+        <a href="#home" class="logo">Devany<span>.</span></a>
+        <nav class="nav" id="nav">
+            <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
-            <a href="#experiences">Experiences</a>
-            <a href="#contact">Contact</a>
+            <a href="#experiences">Experience</a>
+            <a href="#certificates">Certificates</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact" class="nav-cta">Contact</a>
         </nav>
+        <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span>
+        </button>
     </header>
 
-    <!-- Home Section -->
-    <section class="home" id="home">
-        <div class="home-img">
-            <img src="assets/Profile.JPG" alt="Devany Aguslia Profile">
+    <main>
+        <!-- Hero -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="eyebrow"><span class="dot"></span> Open to AI Engineer &amp; Project Manager roles</p>
+                <h1 class="hero-title">
+                    <span class="line"><span>Devany</span></span>
+                    <span class="line"><span class="gradient-text">Aguslia</span></span>
+                </h1>
+                <p class="hero-role">
+                    <span class="role-prefix">I'm a</span>
+                    <span class="role-text" id="typing-text">AI Engineer</span><span class="caret"></span>
+                </p>
+                <p class="hero-desc">AI Engineer &amp; Project Manager in the making. I build intelligent products with
+                    machine learning and NLP — and lead the teams and timelines that ship them.</p>
+                <div class="hero-actions">
+                    <a href="CV ATS_Devany Aguslia.pdf" class="btn btn-primary magnetic" download>
+                        <i class="fas fa-arrow-down"></i> Download CV
+                    </a>
+                    <a href="#projects" class="btn btn-ghost magnetic">View Projects</a>
+                </div>
+            </div>
+            <div class="hero-fallback" aria-hidden="true">
+                <img src="assets/profile-800.jpg" alt="">
+            </div>
+            <button class="screen-hint" id="screen-hint" type="button">
+                <i class="fas fa-magnifying-glass-plus"></i> Click the laptop screen to zoom
+            </button>
+            <div class="scroll-hint">
+                <span>Scroll to enter</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="section about" id="about">
+            <div class="container about-grid">
+                <div class="about-photo reveal tilt">
+                    <img src="assets/profile-800.jpg" alt="Devany Aguslia" loading="lazy" width="800" height="1239">
+                    <div class="photo-glow"></div>
+                </div>
+                <div class="about-text">
+                    <p class="section-label reveal">01 — About</p>
+                    <h2 class="section-title reveal">Building thoughtful, <span class="gradient-text">intelligent</span>
+                        digital experiences.</h2>
+                    <p class="reveal">I'm an Information Technology student at Universitas Tarumanagara who loves
+                        turning ideas into real products — from mobile apps and websites to AI-powered tools. I enjoy
+                        working at the intersection of software engineering, design and machine learning.</p>
+                    <div class="stats">
+                        <div class="stat reveal">
+                            <span class="stat-num">1<sup>st</sup></span>
+                            <span class="stat-label">Pitch CEO Bootcamp, Singapore</span>
+                        </div>
+                        <div class="stat reveal">
+                            <span class="stat-num" data-count="130">130+</span>
+                            <span class="stat-label">Students mentored as TA</span>
+                        </div>
+                        <div class="stat reveal">
+                            <span class="stat-num">3</span>
+                            <span class="stat-label">Languages spoken</span>
+                        </div>
+                        <div class="stat reveal">
+                            <span class="stat-num" data-count="5">5+</span>
+                            <span class="stat-label">Shipped projects</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What I do -->
+        <section class="section services" id="services">
+            <div class="container">
+                <p class="section-label reveal">What I do</p>
+                <h2 class="section-title reveal">Two roles, one goal: <span class="gradient-text">AI that ships.</span></h2>
+                <div class="services-grid">
+                    <article class="service glass reveal">
+                        <span class="service-num">01</span>
+                        <div class="service-icon"><i class="fas fa-brain"></i></div>
+                        <h3>AI Engineering</h3>
+                        <p>Building machine learning and NLP solutions — from data analysis and model training to
+                            AI-powered chatbots and recommendation insights.</p>
+                        <ul class="service-points">
+                            <li>Machine Learning &amp; Deep Learning</li>
+                            <li>Natural Language Processing</li>
+                            <li>AI chatbots &amp; data insights</li>
+                        </ul>
+                    </article>
+                    <article class="service glass reveal">
+                        <span class="service-num">02</span>
+                        <div class="service-icon"><i class="fas fa-diagram-project"></i></div>
+                        <h3>Project Management</h3>
+                        <p>Leading teams from idea to launch — planning sprints, aligning stakeholders and keeping
+                            delivery on track, as proven in competitions and organizations.</p>
+                        <ul class="service-points">
+                            <li>Agile / Scrum planning</li>
+                            <li>Team leadership &amp; mentoring</li>
+                            <li>Pitching &amp; stakeholder communication</li>
+                        </ul>
+                    </article>
+                    <article class="service glass reveal">
+                        <span class="service-num">03</span>
+                        <div class="service-icon"><i class="fas fa-pen-ruler"></i></div>
+                        <h3>Product &amp; UI/UX</h3>
+                        <p>Designing user-centered web and mobile experiences, then building them with modern
+                            front-end tools.</p>
+                        <ul class="service-points">
+                            <li>Figma prototyping</li>
+                            <li>Web &amp; mobile development</li>
+                            <li>User research</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section class="section education" id="education">
+            <div class="container">
+                <p class="section-label reveal">02 — Education</p>
+                <h2 class="section-title reveal">Where I learn.</h2>
+                <div class="timeline">
+                    <article class="timeline-item glass reveal">
+                        <div class="timeline-logo"><img src="assets/logountar.png" alt="Universitas Tarumanagara"
+                                loading="lazy"></div>
+                        <div class="timeline-body">
+                            <span class="tag">2023 — Present</span>
+                            <h3>Bachelor's Degree, Information Technology</h3>
+                            <p class="muted">Universitas Tarumanagara</p>
+                            <p>Currently pursuing Information Technology degree, focusing on software development,
+                                database management, and modern web technologies.</p>
+                        </div>
+                    </article>
+                    <article class="timeline-item glass reveal">
+                        <div class="timeline-logo"><img src="assets/logomb3.png" alt="Mutiara Bangsa 3 School"
+                                loading="lazy"></div>
+                        <div class="timeline-body">
+                            <span class="tag">2007 — 2022</span>
+                            <h3>Primary &amp; Secondary Education</h3>
+                            <p class="muted">Mutiara Bangsa 3 School</p>
+                            <p>Completed comprehensive education from kindergarten through senior high school, building
+                                strong foundational knowledge and developing analytical thinking skills.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="section skills" id="skills">
+            <div class="container">
+                <p class="section-label reveal">03 — Skills</p>
+                <h2 class="section-title reveal">What I work with.</h2>
+                <div class="skills-grid reveal">
+                    <div class="skill-card glass">
+                        <div class="skill-head"><i class="fas fa-brain"></i>
+                            <h3>AI / ML Engineering</h3>
+                        </div>
+                        <ul class="skill-list">
+                            <li><span class="skill-row"><span>Deep Learning</span><b>90%</b></span><span class="bar"><i data-width="90"></i></span></li>
+                            <li><span class="skill-row"><span>Machine Learning</span><b>85%</b></span><span class="bar"><i data-width="85"></i></span></li>
+                            <li><span class="skill-row"><span>Natural Language Processing</span><b>88%</b></span><span class="bar"><i data-width="88"></i></span></li>
+                        </ul>
+                    </div>
+                    <div class="skill-card glass">
+                        <div class="skill-head"><i class="fas fa-diagram-project"></i>
+                            <h3>Project Management</h3>
+                        </div>
+                        <ul class="skill-list">
+                            <li><span class="skill-row"><span>Team Leadership</span><b>90%</b></span><span class="bar"><i data-width="90"></i></span></li>
+                            <li><span class="skill-row"><span>Agile / Scrum</span><b>80%</b></span><span class="bar"><i data-width="80"></i></span></li>
+                            <li><span class="skill-row"><span>Pitching &amp; Presentation</span><b>90%</b></span><span class="bar"><i data-width="90"></i></span></li>
+                        </ul>
+                    </div>
+                    <div class="skill-card glass">
+                        <div class="skill-head"><i class="fas fa-code"></i>
+                            <h3>Programming</h3>
+                        </div>
+                        <ul class="skill-list">
+                            <li><span class="skill-row"><span>Python</span><b>95%</b></span><span class="bar"><i data-width="95"></i></span></li>
+                            <li><span class="skill-row"><span>Java</span><b>80%</b></span><span class="bar"><i data-width="80"></i></span></li>
+                            <li><span class="skill-row"><span>C++</span><b>75%</b></span><span class="bar"><i data-width="75"></i></span></li>
+                        </ul>
+                    </div>
+                    <div class="skill-card glass">
+                        <div class="skill-head"><i class="fas fa-globe"></i>
+                            <h3>Web Development</h3>
+                        </div>
+                        <ul class="skill-list">
+                            <li><span class="skill-row"><span>HTML5 / CSS, Bootstrap, Tailwind</span><b>95%</b></span><span class="bar"><i data-width="95"></i></span></li>
+                            <li><span class="skill-row"><span>JavaScript</span><b>70%</b></span><span class="bar"><i data-width="70"></i></span></li>
+                            <li><span class="skill-row"><span>React &amp; Next.js</span><b>60%</b></span><span class="bar"><i data-width="60"></i></span></li>
+                        </ul>
+                    </div>
+                    <div class="skill-card glass">
+                        <div class="skill-head"><i class="fas fa-database"></i>
+                            <h3>Database</h3>
+                        </div>
+                        <ul class="skill-list">
+                            <li><span class="skill-row"><span>MongoDB</span><b>80%</b></span><span class="bar"><i data-width="80"></i></span></li>
+                            <li><span class="skill-row"><span>PostgreSQL</span><b>70%</b></span><span class="bar"><i data-width="70"></i></span></li>
+                            <li><span class="skill-row"><span>MySQL</span><b>65%</b></span><span class="bar"><i data-width="65"></i></span></li>
+                        </ul>
+                    </div>
+                    <div class="skill-card glass">
+                        <div class="skill-head"><i class="fas fa-language"></i>
+                            <h3>Languages</h3>
+                        </div>
+                        <ul class="skill-list">
+                            <li><span class="skill-row"><span>Mandarin</span><b>100%</b></span><span class="bar"><i data-width="100"></i></span></li>
+                            <li><span class="skill-row"><span>Indonesian</span><b>100%</b></span><span class="bar"><i data-width="100"></i></span></li>
+                            <li><span class="skill-row"><span>English</span><b>85%</b></span><span class="bar"><i data-width="85"></i></span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span>Python</span><span>TensorFlow</span><span>PyTorch</span><span>scikit-learn</span><span>NLP</span>
+                <span>React</span><span>Next.js</span><span>Tailwind</span><span>MongoDB</span><span>PostgreSQL</span>
+                <span>Figma</span><span>Notion</span><span>Jira</span><span>Scrum</span><span>Git</span>
+                <span>Python</span><span>TensorFlow</span><span>PyTorch</span><span>scikit-learn</span><span>NLP</span>
+                <span>React</span><span>Next.js</span><span>Tailwind</span><span>MongoDB</span><span>PostgreSQL</span>
+                <span>Figma</span><span>Notion</span><span>Jira</span><span>Scrum</span><span>Git</span>
+            </div>
         </div>
-        <div class="home-content">
-            <h3>Hello, my name is</h3>
-            <h1>Devany Aguslia</h1>
-            <h3>And I'm a <span class="multiple-text" id="typing-text">Information Technology</span> student</h3>
-            <p>Passionate about technology, innovation, and creating impactful digital solutions. Currently pursuing
-                Information Technology with expertise in programming, web development, and UI/UX design.</p>
-            <a href="CV ATS_Devany Aguslia.pdf" class="btn">Download CV</a>
-            <a href="CV ATS_Devany Aguslia.pdf" class="btn">Download Portfolio</a>
-        </div>
-    </section>
 
-    <!-- Education Section -->
-    <section class="education" id="education">
-        <h2 class="heading">Education</h2>
-        <div class="education-timeline">
-            <div class="education-item">
-                <div class="education-box">
-                    <div class="education-icon">
-                        <i class='bx bxs-school'></i>
-                    </div>
-                    <h3>Primary & Secondary Education</h3>
-                    <span class="education-year">2007 - 2022</span>
-                    <p>Completed comprehensive education from kindergarten through senior high school at Mutiara Bangsa
-                        3 School, building strong foundational knowledge and developing analytical thinking skills.</p>
-                    <div class="school-logo">
-                        <img src="assets/logomb3.png" alt="Mutiara Bangsa 3 School">
-                    </div>
-                </div>
-            </div>
-            <div class="education-item">
-                <div class="education-box">
-                    <div class="education-icon">
-                        <i class='bx bxs-graduation'></i>
-                    </div>
-                    <h3>Bachelor's Degree</h3>
-                    <span class="education-year">2023 - Present</span>
-                    <p>Currently pursuing Information Technology degree at Universitas Tarumanagara, focusing on
-                        software development, database management, and modern web technologies.</p>
-                    <div class="school-logo">
-                        <img src="assets/logountar.png" alt="Universitas Tarumanagara">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section class="skills" id="skills">
-        <h2 class="heading">Skills & Expertise</h2>
-        <div class="skills-container">
-            <div class="skill-box">
-                <div class="skill-icon">
-                    <i class="fas fa-language"></i>
-                </div>
-                <h3>Languages</h3>
-                <div class="skill-list">
-                    <div class="skill-item">
-                        <span class="skill-name">Mandarin</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="100%"></div>
+        <!-- Projects -->
+        <section class="section projects" id="projects">
+            <div class="container">
+                <p class="section-label reveal">04 — Projects</p>
+                <h2 class="section-title reveal">Selected work.</h2>
+                <div class="project-list">
+                    <article class="project glass reveal">
+                        <figure class="media"><img src="assets/projects/ngodeyuk.jpg" alt="NgodeYuk preview" loading="lazy" width="1200" height="750"></figure>
+                        <span class="project-index">01</span>
+                        <div class="project-main">
+                            <div class="project-meta"><span class="tag">Mobile App</span><span
+                                    class="tag">Education</span></div>
+                            <h3>NgodeYuk</h3>
+                            <p>Aplikasi mobile edukasi programming yang inovatif untuk memudahkan pembelajaran coding
+                                bagi pemula.</p>
                         </div>
-                    </div>
-                    <div class="skill-item">
-                        <span class="skill-name">Indonesian</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="100%"></div>
+                        <div class="project-links">
+                            <a href="https://github.com/DevanyAguslia/Education-NgodeYuk" target="_blank"
+                                rel="noopener" class="icon-link" aria-label="NgodeYuk on GitHub"><i
+                                    class="fab fa-github"></i><span>Code</span></a>
+                            <a href="https://youtu.be/9DO4AGVSClQ" target="_blank" rel="noopener" class="icon-link"
+                                aria-label="NgodeYuk demo video"><i class="fas fa-play"></i><span>Demo</span></a>
                         </div>
-                    </div>
-                    <div class="skill-item">
-                        <span class="skill-name">English</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="85%"></div>
+                    </article>
+                    <article class="project glass reveal">
+                        <figure class="media"><img src="assets/projects/betterlife.jpg" alt="BetterLife preview" loading="lazy" width="1200" height="750"></figure>
+                        <span class="project-index">02</span>
+                        <div class="project-main">
+                            <div class="project-meta"><span class="tag">Web App</span><span
+                                    class="tag">Productivity</span></div>
+                            <h3>BetterLife</h3>
+                            <p>Website productivity yang membantu pengguna meningkatkan efektivitas hidup sehari-hari.
+                            </p>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="skill-box">
-                <div class="skill-icon">
-                    <i class="fas fa-code"></i>
-                </div>
-                <h3>Programming</h3>
-                <div class="skill-list">
-                    <div class="skill-item">
-                        <span class="skill-name">Python</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="95%"></div>
+                        <div class="project-links">
+                            <a href="https://github.com/DevanyAguslia/BetterLife_website" target="_blank"
+                                rel="noopener" class="icon-link" aria-label="BetterLife on GitHub"><i
+                                    class="fab fa-github"></i><span>Code</span></a>
+                            <a href="https://youtu.be/itTQ7acBfpU" target="_blank" rel="noopener" class="icon-link"
+                                aria-label="BetterLife demo video"><i class="fas fa-play"></i><span>Demo</span></a>
                         </div>
-                    </div>
-                    <div class="skill-item">
-                        <span class="skill-name">Java</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="80%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <span class="skill-name">C++</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="75%"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="skill-box">
-                <div class="skill-icon">
-                    <i class="fas fa-globe"></i>
-                </div>
-                <h3>Web Development</h3>
-                <div class="skill-list">
-                    <div class="skill-item">
-                        <span class="skill-name">HTML5/CSS Bootstrap, Tailwind</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="95%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <span class="skill-name">JavaScript</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="70%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <span class="skill-name">React and NextJS</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="60%"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="skill-box">
-                <div class="skill-icon">
-                    <i class="fas fa-database"></i>
-                </div>
-                <h3>Database</h3>
-                <div class="skill-list">
-                    <div class="skill-item">
-                        <span class="skill-name">MongoDB</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="80%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <span class="skill-name">PostgreSQL</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="70%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <span class="skill-name">MySQL</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="65%"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="skill-box">
-                <div class="skill-icon">
-                    <i class="fas fa-palette"></i>
-                </div>
-                <h3>AI/ML Engineer</h3>
-                <div class="skill-list">
-                    <div class="skill-item">
-                        <span class="skill-name">Deep Learning</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="90%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <span class="skill-name">Machine Learning</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="85%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <span class="skill-name">Natural Language Processing</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="88%"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experiences Section -->
-    <section class="experiences" id="experiences">
-        <h2 class="heading">Experiences & Achievements</h2>
-
-        <div class="experience-categories">
-            <!-- Competitions Category -->
-            <div class="category-section">
-                <h3 class="category-title">
-                    <i class="fas fa-trophy"></i>
-                    Competitions
-                </h3>
-                <div class="experience-grid">
-                    <div class="experience-card featured">
-                        <div class="experience-header">
-                            <div class="experience-icon">
-                                <i class="fas fa-trophy"></i>
+                    </article>
+                    <article class="project glass reveal">
+                        <figure class="media"><img src="assets/projects/nitroster.jpg" alt="Nitroster Coffee preview" loading="lazy" width="1200" height="750"></figure>
+                        <span class="project-index">03</span>
+                        <div class="project-main">
+                            <div class="project-meta"><span class="tag">E-commerce</span><span class="tag">UMKM</span>
                             </div>
-                            <div class="experience-badge">1st Place</div>
+                            <h3>Nitroster Coffee</h3>
+                            <p>Website e-commerce untuk mitra bisnis coffee dalam rangka digitalisasi UMKM dan
+                                peningkatan akses pasar.</p>
                         </div>
+                        <div class="project-links">
+                            <a href="https://github.com/DevanyAguslia/nitroster-app" target="_blank" rel="noopener"
+                                class="icon-link" aria-label="Nitroster on GitHub"><i
+                                    class="fab fa-github"></i><span>Code</span></a>
+                            <a href="https://drive.google.com/drive/folders/1Cq03_alvuxG22H8XEMQFm6z7elBINmB_"
+                                target="_blank" rel="noopener" class="icon-link" aria-label="Nitroster demo video"><i
+                                    class="fas fa-play"></i><span>Demo</span></a>
+                        </div>
+                    </article>
+                    <article class="project glass reveal">
+                        <figure class="media"><img src="assets/projects/lifestyles.jpg" alt="Lifestyles preview" loading="lazy" width="1200" height="750"></figure>
+                        <span class="project-index">04</span>
+                        <div class="project-main">
+                            <div class="project-meta"><span class="tag">Website</span><span
+                                    class="tag">Lifestyle</span></div>
+                            <h3>Lifestyles</h3>
+                            <p>Platform website bertema gaya hidup yang memberikan konten inspiratif dan edukatif.</p>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/DevanyAguslia/Lifestyles_website" target="_blank"
+                                rel="noopener" class="icon-link" aria-label="Lifestyles on GitHub"><i
+                                    class="fab fa-github"></i><span>Code</span></a>
+                        </div>
+                    </article>
+                    <article class="project glass reveal">
+                        <figure class="media"><img src="assets/projects/bem-fti.jpg" alt="BEM FTI preview" loading="lazy" width="1200" height="750"></figure>
+                        <span class="project-index">05</span>
+                        <div class="project-main">
+                            <div class="project-meta"><span class="tag">Website</span><span
+                                    class="tag">Organization</span></div>
+                            <h3>BEM FTI</h3>
+                            <p>Website untuk organisasi mahasiswa BEM FTI sebagai platform informasi dan komunikasi
+                                mahasiswa teknologi.</p>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/DevanyAguslia/DevanyAguslia-BMFTI_organisasi_mahasiswa_teknologi"
+                                target="_blank" rel="noopener" class="icon-link" aria-label="BEM FTI on GitHub"><i
+                                    class="fab fa-github"></i><span>Code</span></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experiences -->
+        <section class="section experiences" id="experiences">
+            <div class="container">
+                <p class="section-label reveal">05 — Experience</p>
+                <h2 class="section-title reveal">Experiences &amp; achievements.</h2>
+
+                <div class="tabs reveal" role="tablist" aria-label="Experience categories">
+                    <button class="tab active" role="tab" aria-selected="true" data-filter="competition">
+                        <i class="fas fa-trophy"></i> Competitions</button>
+                    <button class="tab" role="tab" aria-selected="false" data-filter="research">
+                        <i class="fas fa-flask"></i> Research &amp; Teaching</button>
+                    <button class="tab" role="tab" aria-selected="false" data-filter="award">
+                        <i class="fas fa-award"></i> Awards</button>
+                    <button class="tab" role="tab" aria-selected="false" data-filter="organization">
+                        <i class="fas fa-users"></i> Organization</button>
+                    <button class="tab" role="tab" aria-selected="false" data-filter="conference">
+                        <i class="fas fa-microphone"></i> Conference &amp; Volunteer</button>
+                </div>
+
+                <div class="exp-grid" id="exp-grid">
+                    <!-- Competitions -->
+                    <article class="exp-card glass featured" data-cat="competition">
+                        <figure class="media"><img src="assets/experiences/pitch-ceo.jpg" alt="Pitch CEO Bootcamp" loading="lazy" width="1200" height="750"></figure>
+                        <div class="exp-top"><span class="badge badge-gold">1st Place</span><span
+                                class="exp-date">Mar 5–8, 2025</span></div>
                         <h3>Pitch CEO Bootcamp</h3>
-                        <div class="experience-date">
-                            <i class="far fa-calendar"></i>
-                            March 5-8, 2025
-                        </div>
-                        <div class="experience-location">
-                            <i class="fas fa-map-marker-alt"></i>
-                            Ngee Ann Polytechnic Singapore
-                        </div>
-                        <p>Achieved 1st place in international business pitch competition with theme "Unlock Data Driven
-                            Sales Growth with AI-Powered Insights and Smart Strategies" as part of Team Zenalytix.</p>
-                        <div class="experience-links">
-                            <a href="https://www.canva.com/design/DAGg62XVDz4/seu3mOweAsRKyTPOo-3-ww/edit"
-                                class="experience-link" target="_blank">
-                                <i class="fas fa-presentation"></i>
-                                <span>Pitch Deck</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="experience-icon">
-                                <i class="fas fa-robot"></i>
-                            </div>
-                            <div class="experience-badge">Top 10</div>
-                        </div>
+                        <p class="exp-place"><i class="fas fa-location-dot"></i> Ngee Ann Polytechnic Singapore</p>
+                        <p>Achieved 1st place in an international business pitch competition with the theme "Unlock Data
+                            Driven Sales Growth with AI-Powered Insights and Smart Strategies" as part of Team
+                            Zenalytix.</p>
+                        <div class="exp-links"><a href="https://www.canva.com/design/DAGg62XVDz4/seu3mOweAsRKyTPOo-3-ww/edit"
+                                target="_blank" rel="noopener" class="icon-link"><i
+                                    class="fas fa-display"></i><span>Pitch Deck</span></a></div>
+                    </article>
+                    <article class="exp-card glass" data-cat="competition">
+                        <figure class="media"><img src="assets/experiences/robotics.jpg" alt="Robotics Competition" loading="lazy" width="1200" height="750"></figure>
+                        <div class="exp-top"><span class="badge">Top 10</span><span class="exp-date">Aug 4–7,
+                                2024</span></div>
                         <h3>Robotics Competition</h3>
-                        <div class="experience-date">
-                            <i class="far fa-calendar"></i>
-                            August 4-7, 2024
-                        </div>
-                        <div class="experience-location">
-                            <i class="fas fa-map-marker-alt"></i>
-                            Universitas Indonesia
-                        </div>
+                        <p class="exp-place"><i class="fas fa-location-dot"></i> Universitas Indonesia</p>
                         <p>Designed and built a microcontroller-based line-follower robot with optimized PID control for
                             speed and accuracy. Recognized as one of the top 10 finalists nationally.</p>
-                    </div>
-
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="experience-icon">
-                                <i class="fas fa-code"></i>
-                            </div>
-                            <div class="experience-badge">Top 10</div>
-                        </div>
+                    </article>
+                    <article class="exp-card glass" data-cat="competition">
+                        <figure class="media"><img src="assets/experiences/hackathon-ugm.jpg" alt="Hackathon Find IT UGM" loading="lazy" width="1200" height="750"></figure>
+                        <div class="exp-top"><span class="badge">Top 10</span><span class="exp-date">Feb – Apr
+                                2025</span></div>
                         <h3>Hackathon Find IT UGM</h3>
-                        <div class="experience-date">
-                            <i class="far fa-calendar"></i>
-                            February 10 - April 30, 2025
-                        </div>
                         <p>Developed "Calco", a mobile app, during a national hackathon. Showcased innovation and
-                            teamwork
-                            under time constraints.</p>
-                        <div class="experience-links">
-                            <a href="#" class="experience-link" target="_blank">
-                                <i class="fab fa-github"></i>
-                                <span>GitHub</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="experience-icon">
-                                <i class="fas fa-paint-brush"></i>
-                            </div>
-                            <div class="experience-badge">Competition</div>
-                        </div>
+                            teamwork under time constraints.</p>
+                    </article>
+                    <article class="exp-card glass" data-cat="competition">
+                        <figure class="media"><img src="assets/experiences/techcomfest.jpg" alt="UI/UX Techcomfest 2025" loading="lazy" width="1200" height="750"></figure>
+                        <div class="exp-top"><span class="badge">Competition</span><span class="exp-date">Nov – Dec
+                                2024</span></div>
                         <h3>UI/UX Techcomfest 2025</h3>
-                        <div class="experience-date">
-                            <i class="far fa-calendar"></i>
-                            November 3 - December 16, 2024
+                        <p>Designed "SoulSpace", demonstrating strong UI/UX design and user experience skills for a
+                            mental health platform.</p>
+                        <div class="exp-links">
+                            <a href="https://www.figma.com/design/PaaaXKJ8yfDhgRd3XCOmFe/SoulSpace" target="_blank"
+                                rel="noopener" class="icon-link"><i class="fab fa-figma"></i><span>Figma</span></a>
+                            <a href="https://youtu.be/rSdjXBZ5iXk" target="_blank" rel="noopener" class="icon-link"><i
+                                    class="fas fa-play"></i><span>Demo</span></a>
                         </div>
-                        <p>Designed "SoulSpace", demonstrating strong UI/UX design and user experience skills for mental
-                            health platform.</p>
-                        <div class="experience-links">
-                            <a href="https://www.figma.com/design/PaaaXKJ8yfDhgRd3XCOmFe/SoulSpace"
-                                class="experience-link" target="_blank">
-                                <i class="fab fa-figma"></i>
-                                <span>Figma</span>
-                            </a>
-                            <a href="https://youtu.be/rSdjXBZ5iXk" class="experience-link" target="_blank">
-                                <i class="fab fa-youtube"></i>
-                                <span>Demo Video</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                    </article>
 
-            <!-- Projects Section -->
-            <section class="projects" id="projects">
-                <h2 class="heading">Projects</h2>
-                <div class="projects-container">
-                    <div class="project-card featured">
-                        <div class="project-icon">
-                            <i class="fas fa-mobile-alt"></i>
-                        </div>
-                        <h3>Aplikasi Mobile Edukasi "NgodeYuk"</h3>
-                        <p>Mengembangkan aplikasi mobile edukasi programming yang inovatif untuk memudahkan pembelajaran
-                            coding
-                            bagi pemula.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/DevanyAguslia/Education-NgodeYuk" class="project-link"
-                                target="_blank">
-                                <i class="fab fa-github"></i>
-                                <span>GitHub</span>
-                            </a>
-                            <a href="https://youtu.be/9DO4AGVSClQ" class="project-link" target="_blank">
-                                <i class="fab fa-youtube"></i>
-                                <span>Demo Video</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-icon">
-                            <i class="fas fa-tasks"></i>
-                        </div>
-                        <h3>Website Productivity "BetterLife"</h3>
-                        <p>Merancang dan mengembangkan website productivity yang membantu pengguna meningkatkan
-                            efektivitas
-                            hidup sehari-hari.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/DevanyAguslia/BetterLife_website" class="project-link"
-                                target="_blank">
-                                <i class="fab fa-github"></i>
-                                <span>GitHub</span>
-                            </a>
-                            <a href="https://youtu.be/itTQ7acBfpU" class="project-link" target="_blank">
-                                <i class="fab fa-youtube"></i>
-                                <span>Demo Video</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-icon">
-                            <i class="fas fa-heart"></i>
-                        </div>
-                        <h3>Website Lifestyles</h3>
-                        <p>Mengembangkan platform website bertema gaya hidup yang memberikan konten inspiratif dan
-                            edukatif.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/DevanyAguslia/Lifestyles_website" class="project-link"
-                                target="_blank">
-                                <i class="fab fa-github"></i>
-                                <span>GitHub</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-icon">
-                            <i class="fas fa-coffee"></i>
-                        </div>
-                        <h3>Website Bisnis Coffee "Nitroster"</h3>
-                        <p>Mengembangkan website e-commerce untuk mitra bisnis coffee dalam rangka digitalisasi UMKM dan
-                            peningkatan akses pasar.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/DevanyAguslia/nitroster-app" class="project-link"
-                                target="_blank">
-                                <i class="fab fa-github"></i>
-                                <span>GitHub</span>
-                            </a>
-                            <a href="https://drive.google.com/drive/folders/1Cq03_alvuxG22H8XEMQFm6z7elBINmB_"
-                                class="project-link" target="_blank">
-                                <i class="fab fa-google-drive"></i>
-                                <span>Demo Video</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-icon">
-                            <i class="fas fa-users"></i>
-                        </div>
-                        <h3>Website BEM FTI</h3>
-                        <p>Mengembangkan website untuk organisasi mahasiswa BEM FTI sebagai platform informasi dan
-                            komunikasi
-                            mahasiswa teknologi.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/DevanyAguslia/DevanyAguslia-BMFTI_organisasi_mahasiswa_teknologi.git"
-                                class="project-link" target="_blank">
-                                <i class="fab fa-github"></i>
-                                <span>GitHub</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Conference Category -->
-            <div class="category-section">
-                <h3 class="category-title">
-                    <i class="fas fa-microphone"></i>
-                    Conference and Publications
-                </h3>
-                <div class="experience-grid">
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="experience-icon">
-                                <i class="fas fa-microphone"></i>
-                            </div>
-                            <div class="experience-badge">Presenter</div>
-                        </div>
-                        <h3>ICASTE International Conference</h3>
-                        <div class="experience-date">
-                            <i class="far fa-calendar"></i>
-                            April 14-15, 2025
-                        </div>
-                        <div class="experience-location">
-                            <i class="fas fa-map-marker-alt"></i>
-                            Kunshan University, Tainan, Taiwan
-                        </div>
-                        <p>Presented paper "Consumer Comment Analysis With Vader And Word Clouds For Product
-                            Recommendation
-                            Competitor Insights" at international academic conference.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Research & Teaching Category -->
-            <div class="category-section">
-                <h3 class="category-title">
-                    <i class="fas fa-graduation-cap"></i>
-                    Research & Teaching
-                </h3>
-                <div class="experience-grid">
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="experience-icon">
-                                <i class="fas fa-flask"></i>
-                            </div>
-                            <div class="experience-badge">Current</div>
-                        </div>
+                    <!-- Research & Teaching -->
+                    <article class="exp-card glass" data-cat="research">
+                        <figure class="media"><img src="assets/experiences/research-assistant.jpg" alt="Research Assistant" loading="lazy" width="1200" height="750"></figure>
+                        <div class="exp-top"><span class="badge badge-live">Current</span><span class="exp-date">Feb
+                                2025 – Present</span></div>
                         <h3>Research Assistant</h3>
-                        <div class="experience-date">
-                            <i class="far fa-calendar"></i>
-                            February 2025 - Present
-                        </div>
-                        <p>Assisting lecturer in developing an AI-powered educational chatbot for elementary school
+                        <p>Assisting a lecturer in developing an AI-powered educational chatbot for elementary school
                             students, showcasing academic and research competence.</p>
-                    </div>
-
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="experience-icon">
-                                <i class="fas fa-chalkboard-teacher"></i>
-                            </div>
-                            <div class="experience-badge">Teaching</div>
+                    </article>
+                    <article class="exp-card glass" data-cat="research">
+                        <figure class="media"><img src="assets/experiences/teaching-assistant.jpg" alt="Teaching Assistant" loading="lazy" width="1200" height="750"></figure>
+                        <div class="exp-top"><span class="badge">Teaching</span><span class="exp-date">2025</span>
                         </div>
                         <h3>Teaching Assistant</h3>
-                        <div class="experience-date">
-                            <i class="far fa-calendar"></i>
-                            2025
-                        </div>
                         <p>Supported courses in Frontend Programming, Natural Language Processing, and Introduction to
                             Operating Systems, teaching and mentoring over 130 students.</p>
-                    </div>
-
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="experience-icon">
-                                <i class="fas fa-language"></i>
-                            </div>
-                            <div class="experience-badge">Tutor</div>
+                    </article>
+                    <article class="exp-card glass" data-cat="research">
+                        <figure class="media"><img src="assets/experiences/mandarin-tutor.jpg" alt="Mandarin Language Tutor" loading="lazy" width="1200" height="750"></figure>
+                        <div class="exp-top"><span class="badge">Tutor</span><span class="exp-date">2022 – 2023</span>
                         </div>
                         <h3>Mandarin Language Tutor</h3>
-                        <div class="experience-date">
-                            <i class="far fa-calendar"></i>
-                            2022 - 2023
-                        </div>
                         <p>Taught Mandarin to elementary through high school students, applying innovative learning
-                            methods
-                            to improve language skills.</p>
-                    </div>
-                </div>
-            </div>
+                            methods to improve language skills.</p>
+                    </article>
 
-            <!-- Awards Category -->
-            <div class="category-section">
-                <h3 class="category-title">
-                    <i class="fas fa-award"></i>
-                    Awards
-                </h3>
-                <div class="experience-grid">
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="experience-icon">
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="experience-badge">Clan Leader</div>
-                        </div>
-                        <h3>Winter Programme UNTAR X NUS Singapore</h3>
-                        <div class="experience-date">
-                            <i class="far fa-calendar"></i>
-                            January 5-12, 2025
-                        </div>
-                        <p>Selected to join prestigious winter program in collaboration with NUS, UI, ITB, and UNTAR as
-                            Clan
-                            Leader, recognizing academic excellence and leadership potential.</p>
-                    </div>
-
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="experience-icon">
-                                <i class="fab fa-google"></i>
-                            </div>
-                            <div class="experience-badge">Ambassador</div>
-                        </div>
+                    <!-- Awards -->
+                    <article class="exp-card glass" data-cat="award">
+                        <figure class="media"><img src="assets/experiences/djarum.jpg" alt="Djarum Beasiswa Awardee Batch 41" loading="lazy" width="1200" height="750"></figure>
+                        <div class="exp-top"><span class="badge badge-live">Awardee</span><span class="exp-date">Nov
+                                2025 – Present</span></div>
+                        <h3>Djarum Beasiswa Awardee Batch 41</h3>
+                        <p class="exp-place"><i class="fas fa-location-dot"></i> Djarum Indonesia</p>
+                        <p>Chosen as one of The Beswan Djarum Batch 41.</p>
+                    </article>
+                    <article class="exp-card glass" data-cat="award">
+                        <figure class="media"><img src="assets/experiences/google-ambassador.jpg" alt="Google Student Ambassador" loading="lazy" width="1200" height="750"></figure>
+                        <div class="exp-top"><span class="badge">Ambassador</span><span class="exp-date">2024 –
+                                Present</span></div>
                         <h3>Google Student Ambassador</h3>
-                        <div class="experience-date">
-                            <i class="far fa-calendar"></i>
-                            2024 - Present
-                        </div>
                         <p>Recognized as Google Student Ambassador, representing Google's educational initiatives and
                             fostering technology innovation within the academic community.</p>
-                    </div>
+                    </article>
+                    <article class="exp-card glass" data-cat="award">
+                        <figure class="media"><img src="assets/experiences/winter-nus.jpg" alt="Winter Programme UNTAR × NUS Singapore" loading="lazy" width="1200" height="750"></figure>
+                        <div class="exp-top"><span class="badge">Clan Leader</span><span class="exp-date">Jan 5–12,
+                                2025</span></div>
+                        <h3>Winter Programme UNTAR × NUS Singapore</h3>
+                        <p>Selected to join a prestigious winter program in collaboration with NUS, UI, ITB, and UNTAR as
+                            Clan Leader, recognizing academic excellence and leadership potential.</p>
+                    </article>
 
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="experience-icon">
-                                <i class="fas fa-hands-helping"></i>
-                            </div>
-                            <div class="experience-badge">Djarum Beswan batch 41</div>
-                        </div>
-                        <h3>Djarum Beasiswa Awardee Batch 41</h3>
-                        <div class="experience-date">
-                            <i class="far fa-calendar"></i>
-                            November 2025 - Present
-                        </div>
-                        <div class="experience-location">
-                            <i class="fas fa-map-marker-alt"></i>
-                            Djarum Indonesia
-                        </div>
-                        <p>Chosen as one of The Beswan Djarum Batch 41</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Organization Category -->
-            <div class="category-section">
-                <h3 class="category-title">
-                    <i class="fas fa-users"></i>
-                    Organization
-                </h3>
-                <div class="experience-grid">
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="experience-icon">
-                                <i class="fas fa-newspaper"></i>
-                            </div>
-                            <div class="experience-badge">Coordinator</div>
-                        </div>
+                    <!-- Organization -->
+                    <article class="exp-card glass" data-cat="organization">
+                        <figure class="media"><img src="assets/experiences/bem.jpg" alt="BEM (Badan Eksekutif Mahasiswa)" loading="lazy" width="1200" height="750"></figure>
+                        <div class="exp-top"><span class="badge">Mentor</span><span class="exp-date">2024 –
+                                2025</span></div>
+                        <h3>BEM (Badan Eksekutif Mahasiswa)</h3>
+                        <p>Served as mentor in the Student Executive Board, managing and coordinating teams for welcoming
+                            party events while guiding new students.</p>
+                    </article>
+                    <article class="exp-card glass" data-cat="organization">
+                        <figure class="media"><img src="assets/experiences/berita-dharmayana.jpg" alt="UKM Berita Dharmayana UNTAR" loading="lazy" width="1200" height="750"></figure>
+                        <div class="exp-top"><span class="badge">Coordinator</span><span class="exp-date">2023 –
+                                2024</span></div>
                         <h3>UKM Berita Dharmayana UNTAR</h3>
-                        <div class="experience-date">
-                            <i class="far fa-calendar"></i>
-                            2023 - 2024
-                        </div>
                         <p>Led the layout team, managed social media visuals, and designed the 71st edition of the
                             organization's 500-copy magazine.</p>
-                        <div class="experience-links">
-                            <a href="https://instagram.com/beritadharmayanauntar" class="experience-link"
-                                target="_blank">
-                                <i class="fab fa-instagram"></i>
-                                <span>@beritadharmayanauntar</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="experience-icon">
-                                <i class="fas fa-camera"></i>
-                            </div>
-                            <div class="experience-badge">Executive</div>
-                        </div>
+                        <div class="exp-links"><a href="https://instagram.com/beritadharmayanauntar" target="_blank"
+                                rel="noopener" class="icon-link"><i
+                                    class="fab fa-instagram"></i><span>@beritadharmayanauntar</span></a></div>
+                    </article>
+                    <article class="exp-card glass" data-cat="organization">
+                        <figure class="media"><img src="assets/experiences/photography.jpg" alt="Photography Association UNTAR" loading="lazy" width="1200" height="750"></figure>
+                        <div class="exp-top"><span class="badge">Executive</span><span class="exp-date">2023 –
+                                2024</span></div>
                         <h3>Photography Association UNTAR</h3>
-                        <div class="experience-date">
-                            <i class="far fa-calendar"></i>
-                            2023 - 2024
-                        </div>
                         <p>Managed external communications and coordinated five major organizational events as Executive
                             Board member in Public Relations.</p>
-                        <div class="experience-links">
-                            <a href="https://instagram.com/pft_untar" class="experience-link" target="_blank">
-                                <i class="fab fa-instagram"></i>
-                                <span>@pft_untar</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="experience-icon">
-                                <i class="fas fa-video"></i>
-                            </div>
-                            <div class="experience-badge">Executive</div>
-                        </div>
+                        <div class="exp-links"><a href="https://instagram.com/pft_untar" target="_blank" rel="noopener"
+                                class="icon-link"><i class="fab fa-instagram"></i><span>@pft_untar</span></a></div>
+                    </article>
+                    <article class="exp-card glass" data-cat="organization">
+                        <figure class="media"><img src="assets/experiences/dharmayana.jpg" alt="UKM Dharmayana UNTAR" loading="lazy" width="1200" height="750"></figure>
+                        <div class="exp-top"><span class="badge">Executive</span><span class="exp-date">2023 –
+                                2024</span></div>
                         <h3>UKM Dharmayana UNTAR</h3>
-                        <div class="experience-date">
-                            <i class="far fa-calendar"></i>
-                            2023 - 2024
-                        </div>
-                        <p>Responsible for digital content creation and documentation as Executive Board member in
+                        <p>Responsible for digital content creation and documentation as Executive Board member in the
                             Multimedia Division, utilizing modern multimedia tools.</p>
-                    </div>
+                    </article>
 
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="experience-icon">
-                                <i class="fas fa-users-cog"></i>
-                            </div>
-                            <div class="experience-badge">Mentor</div>
-                        </div>
-                        <h3>BEM (Badan Eksekutif Mahasiswa)</h3>
-                        <div class="experience-date">
-                            <i class="far fa-calendar"></i>
-                            2024 - 2025
-                        </div>
-                        <p>Served as mentor in Student Executive Board, managing and coordinating teams for welcoming
-                            party
-                            events. Demonstrated leadership and event management skills while guiding new students.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Volunteer Category -->
-            <div class="category-section">
-                <h3 class="category-title">
-                    <i class="fas fa-hands-helping"></i>
-                    Volunteer
-                </h3>
-                <div class="experience-grid">
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="experience-icon">
-                                <i class="fas fa-hands-helping"></i>
-                            </div>
-                            <div class="experience-badge">PIC Translator</div>
-                        </div>
+                    <!-- Conference & Volunteer -->
+                    <article class="exp-card glass" data-cat="conference">
+                        <figure class="media"><img src="assets/experiences/icaste.jpg" alt="ICASTE International Conference" loading="lazy" width="1200" height="750"></figure>
+                        <div class="exp-top"><span class="badge">Presenter</span><span class="exp-date">Apr 14–15,
+                                2025</span></div>
+                        <h3>ICASTE International Conference</h3>
+                        <p class="exp-place"><i class="fas fa-location-dot"></i> Kunshan University, Tainan, Taiwan</p>
+                        <p>Presented the paper "Consumer Comment Analysis With Vader And Word Clouds For Product
+                            Recommendation Competitor Insights" at an international academic conference.</p>
+                    </article>
+                    <article class="exp-card glass" data-cat="conference">
+                        <figure class="media"><img src="assets/experiences/waisak.jpg" alt="Waisak 2025 Celebration" loading="lazy" width="1200" height="750"></figure>
+                        <div class="exp-top"><span class="badge">PIC Translator</span><span
+                                class="exp-date">2025</span></div>
                         <h3>Waisak 2025 Celebration</h3>
-                        <div class="experience-date">
-                            <i class="far fa-calendar"></i>
-                            2025
-                        </div>
-                        <div class="experience-location">
-                            <i class="fas fa-map-marker-alt"></i>
-                            Candi Borobudur, Yogyakarta
-                        </div>
-                        <p>Served as Person In Charge (PIC) Translator for the Waisak 2025 celebration at Candi
-                            Borobudur,
-                            facilitating international communication and cultural exchange.</p>
-                    </div>
+                        <p class="exp-place"><i class="fas fa-location-dot"></i> Candi Borobudur, Yogyakarta</p>
+                        <p>Served as Person In Charge (PIC) Translator, facilitating international communication and
+                            cultural exchange.</p>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <h2 class="heading">Get In Touch</h2>
-        <div class="contact-container">
-            <div class="contact-info">
-                <h3>Let's Connect</h3>
-                <p>Feel free to reach out for collaborations, opportunities, or just to say hello!</p>
-                <div class="contact-details">
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <span>devanyagusliaa@gmail.com</span>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-phone"></i>
-                        <span>+62 812 9005 3779</span>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Jakarta, Indonesia</span>
-                    </div>
+        <!-- Certificates -->
+        <section class="section certificates" id="certificates">
+            <div class="container">
+                <p class="section-label reveal">06 — Certificates</p>
+                <h2 class="section-title reveal">Licenses &amp; certifications.</h2>
+                <div class="cert-grid">
+                    <article class="cert glass reveal">
+                        <figure class="media"><img src="assets/certificates/cert-1.jpg" alt="Certificate 1 (dummy)" loading="lazy" width="1200" height="750"></figure>
+                        <div class="cert-body">
+                            <span class="tag">Issuer Name · 202X</span>
+                            <h3>Certificate Title 1</h3>
+                            <a href="#" class="icon-link"><i class="fas fa-arrow-up-right-from-square"></i><span>Credential</span></a>
+                        </div>
+                    </article>
+                    <article class="cert glass reveal">
+                        <figure class="media"><img src="assets/certificates/cert-2.jpg" alt="Certificate 2 (dummy)" loading="lazy" width="1200" height="750"></figure>
+                        <div class="cert-body">
+                            <span class="tag">Issuer Name · 202X</span>
+                            <h3>Certificate Title 2</h3>
+                            <a href="#" class="icon-link"><i class="fas fa-arrow-up-right-from-square"></i><span>Credential</span></a>
+                        </div>
+                    </article>
+                    <article class="cert glass reveal">
+                        <figure class="media"><img src="assets/certificates/cert-3.jpg" alt="Certificate 3 (dummy)" loading="lazy" width="1200" height="750"></figure>
+                        <div class="cert-body">
+                            <span class="tag">Issuer Name · 202X</span>
+                            <h3>Certificate Title 3</h3>
+                            <a href="#" class="icon-link"><i class="fas fa-arrow-up-right-from-square"></i><span>Credential</span></a>
+                        </div>
+                    </article>
+                    <article class="cert glass reveal">
+                        <figure class="media"><img src="assets/certificates/cert-4.jpg" alt="Certificate 4 (dummy)" loading="lazy" width="1200" height="750"></figure>
+                        <div class="cert-body">
+                            <span class="tag">Issuer Name · 202X</span>
+                            <h3>Certificate Title 4</h3>
+                            <a href="#" class="icon-link"><i class="fas fa-arrow-up-right-from-square"></i><span>Credential</span></a>
+                        </div>
+                    </article>
+                    <article class="cert glass reveal">
+                        <figure class="media"><img src="assets/certificates/cert-5.jpg" alt="Certificate 5 (dummy)" loading="lazy" width="1200" height="750"></figure>
+                        <div class="cert-body">
+                            <span class="tag">Issuer Name · 202X</span>
+                            <h3>Certificate Title 5</h3>
+                            <a href="#" class="icon-link"><i class="fas fa-arrow-up-right-from-square"></i><span>Credential</span></a>
+                        </div>
+                    </article>
+                    <article class="cert glass reveal">
+                        <figure class="media"><img src="assets/certificates/cert-6.jpg" alt="Certificate 6 (dummy)" loading="lazy" width="1200" height="750"></figure>
+                        <div class="cert-body">
+                            <span class="tag">Issuer Name · 202X</span>
+                            <h3>Certificate Title 6</h3>
+                            <a href="#" class="icon-link"><i class="fas fa-arrow-up-right-from-square"></i><span>Credential</span></a>
+                        </div>
+                    </article>
                 </div>
             </div>
-            <form class="contact-form">
-                <div class="input-group">
-                    <input type="text" placeholder="Your Name" required>
-                    <input type="email" placeholder="Your Email" required>
-                </div>
-                <div class="input-group">
-                    <input type="tel" placeholder="Phone Number">
-                    <input type="text" placeholder="Subject" required>
-                </div>
-                <textarea placeholder="Your Message" rows="6" required></textarea>
-                <button type="submit" class="btn">
-                    <i class="fas fa-paper-plane"></i>
-                    Send Message
-                </button>
-            </form>
-        </div>
-    </section>
+        </section>
 
-    <!-- Footer -->
+        <!-- Gallery -->
+        <section class="section gallery" id="gallery">
+            <div class="container">
+                <p class="section-label reveal">07 — Gallery</p>
+                <h2 class="section-title reveal">Moments along the way.</h2>
+                <div class="gallery-grid">
+                    <figure class="moment reveal moment-wide">
+                        <img src="assets/gallery/moment-1.jpg" alt="Singapore — Pitch CEO (dummy)" loading="lazy" width="1200" height="750">
+                        <figcaption>Singapore — Pitch CEO</figcaption>
+                    </figure>
+                    <figure class="moment reveal">
+                        <img src="assets/gallery/moment-2.jpg" alt="Taiwan — ICASTE (dummy)" loading="lazy" width="1200" height="750">
+                        <figcaption>Taiwan — ICASTE</figcaption>
+                    </figure>
+                    <figure class="moment reveal">
+                        <img src="assets/gallery/moment-3.jpg" alt="Borobudur — Waisak (dummy)" loading="lazy" width="1200" height="750">
+                        <figcaption>Borobudur — Waisak</figcaption>
+                    </figure>
+                    <figure class="moment reveal moment-wide">
+                        <img src="assets/gallery/moment-4.jpg" alt="Teaching Session (dummy)" loading="lazy" width="1200" height="750">
+                        <figcaption>Teaching Session</figcaption>
+                    </figure>
+                    <figure class="moment reveal">
+                        <img src="assets/gallery/moment-5.jpg" alt="Team &amp; Organization (dummy)" loading="lazy" width="1200" height="750">
+                        <figcaption>Team &amp; Organization</figcaption>
+                    </figure>
+                    <figure class="moment reveal">
+                        <img src="assets/gallery/moment-6.jpg" alt="Behind the Scenes (dummy)" loading="lazy" width="1200" height="750">
+                        <figcaption>Behind the Scenes</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="section testimonials" id="testimonials">
+            <div class="container">
+                <p class="section-label reveal">08 — Testimonials</p>
+                <h2 class="section-title reveal">What people say.</h2>
+                <div class="quote-grid">
+                    <figure class="quote glass reveal">
+                        <i class="fas fa-quote-left quote-mark"></i>
+                        <blockquote>"Dummy testimonial — replace with a real quote about Devany's work ethic, leadership or technical skills."</blockquote>
+                        <figcaption><span class="avatar">LN</span><span><b>Lecturer Name</b><small>Lecturer, Universitas Tarumanagara</small></span></figcaption>
+                    </figure>
+                    <figure class="quote glass reveal">
+                        <i class="fas fa-quote-left quote-mark"></i>
+                        <blockquote>"Dummy testimonial — replace with a real quote about Devany's work ethic, leadership or technical skills."</blockquote>
+                        <figcaption><span class="avatar">TL</span><span><b>Team Lead Name</b><small>Team Lead, Pitch CEO Bootcamp</small></span></figcaption>
+                    </figure>
+                    <figure class="quote glass reveal">
+                        <i class="fas fa-quote-left quote-mark"></i>
+                        <blockquote>"Dummy testimonial — replace with a real quote about Devany's work ethic, leadership or technical skills."</blockquote>
+                        <figcaption><span class="avatar">MN</span><span><b>Mentor Name</b><small>Mentor, Djarum Beasiswa</small></span></figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="section contact" id="contact">
+            <div class="container contact-grid">
+                <div class="astronaut reveal" id="astronaut" aria-hidden="true"></div>
+                <div class="contact-intro">
+                    <p class="section-label reveal">09 — Contact</p>
+                    <h2 class="section-title big reveal">Let's build something <span
+                            class="gradient-text">together.</span></h2>
+                    <p class="reveal">Feel free to reach out for collaborations, opportunities, or just to say hello!
+                    </p>
+                    <ul class="contact-list reveal">
+                        <li><i class="fas fa-envelope"></i><a
+                                href="mailto:devanyagusliaa@gmail.com">devanyagusliaa@gmail.com</a></li>
+                        <li><i class="fas fa-phone"></i><a href="tel:+6281290053779">+62 812 9005 3779</a></li>
+                        <li><i class="fas fa-location-dot"></i><span>Jakarta, Indonesia</span></li>
+                    </ul>
+                </div>
+                <form class="contact-form glass reveal" id="contact-form">
+                    <div class="field-row">
+                        <label class="field"><span>Name</span><input type="text" name="name" required
+                                autocomplete="name"></label>
+                        <label class="field"><span>Email</span><input type="email" name="email" required
+                                autocomplete="email"></label>
+                    </div>
+                    <label class="field"><span>Subject</span><input type="text" name="subject" required></label>
+                    <label class="field"><span>Message</span><textarea name="message" rows="5"
+                            required></textarea></label>
+                    <button type="submit" class="btn btn-primary magnetic"><i class="fas fa-paper-plane"></i> Send
+                        Message</button>
+                    <p class="form-note">Opens your email app with the message pre-filled.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
     <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-text">
-                <h3>Devany Aguslia</h3>
-                <p>Information Technology Student | Web Developer | Sofware Engineer | AI/ML Engineer</p>
+        <div class="container footer-inner">
+            <div>
+                <p class="footer-name">Devany Aguslia</p>
+                <p class="muted">AI Engineer · Project Manager · Information Technology Student</p>
             </div>
-            <div class="social-links">
-                <a href="https://www.instagram.com/devany.aguslia/" target="_blank" aria-label="Instagram">
-                    <i class='bx bxl-instagram'></i>
-                </a>
-                <a href="https://www.facebook.com/devanyaguslia29/" target="_blank" aria-label="Facebook">
-                    <i class='bx bxl-facebook'></i>
-                </a>
-                <a href="https://www.linkedin.com/in/devany-aguslia-2a9205310/" target="_blank" aria-label="LinkedIn">
-                    <i class='bx bxl-linkedin'></i>
-                </a>
-                <a href="https://github.com/DevanyAguslia" target="_blank" aria-label="GitHub">
-                    <i class='bx bxl-github'></i>
-                </a>
+            <div class="socials">
+                <a href="https://www.instagram.com/devany.aguslia/" target="_blank" rel="noopener"
+                    aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/devanyaguslia29/" target="_blank" rel="noopener"
+                    aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.linkedin.com/in/devany-aguslia-2a9205310/" target="_blank" rel="noopener"
+                    aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/DevanyAguslia" target="_blank" rel="noopener" aria-label="GitHub"><i
+                        class="fab fa-github"></i></a>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2025 Devany Aguslia. All rights reserved.</p>
-        </div>
+        <p class="footer-bottom">&copy; <span id="year">2025</span> Devany Aguslia. Crafted with Three.js &amp; GSAP.
+        </p>
     </footer>
 
-    <!-- JavaScript -->
+    <script src="js/vendor/gsap.min.js"></script>
+    <script src="js/vendor/ScrollTrigger.min.js"></script>
+    <script type="module" src="js/main.js"></script>
     <script>
-        // Typing animation
-        const texts = [
-            "Information Technology",
-            "Computer Science",
-            "Web Developer",
-            "AI/Data Science",
-            "Software Engineer",
-        ];
-
-        let textIndex = 0;
-        let charIndex = 0;
-        let currentText = '';
-        let isDeleting = false;
-
-        function typeWriter() {
-            const typingElement = document.getElementById('typing-text');
-
-            if (isDeleting) {
-                currentText = texts[textIndex].substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                currentText = texts[textIndex].substring(0, charIndex + 1);
-                charIndex++;
-            }
-
-            typingElement.textContent = currentText;
-
-            let typeSpeed = isDeleting ? 50 : 100;
-
-            if (!isDeleting && charIndex === texts[textIndex].length) {
-                typeSpeed = 2000;
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                textIndex = (textIndex + 1) % texts.length;
-                typeSpeed = 500;
-            }
-
-            setTimeout(typeWriter, typeSpeed);
-        }
-
-        // Start typing animation
-        document.addEventListener('DOMContentLoaded', function () {
-            setTimeout(typeWriter, 1000);
-            animateSkillBars();
-        });
-
-        // Skill bar animation
-        function animateSkillBars() {
-            const skillBars = document.querySelectorAll('.skill-progress');
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const width = entry.target.getAttribute('data-width');
-                        entry.target.style.width = width;
-                    }
-                });
-            });
-
-            skillBars.forEach(bar => {
-                observer.observe(bar);
+        // Opened by double-clicking index.html: modules can't load, tell the developer how to run it.
+        if (location.protocol === 'file:') {
+            document.addEventListener('DOMContentLoaded', function () {
+                var b = document.createElement('div');
+                b.className = 'dev-diagnostic';
+                b.innerHTML = '<b>3D tidak tampil</b><span>File dibuka langsung (file://). Buka lewat VS Code → klik kanan index.html → "Open with Live Server".</span>';
+                document.body.appendChild(b);
             });
         }
-
-        // Smooth scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Active navigation
-        window.addEventListener('scroll', () => {
-            let current = '';
-            const sections = document.querySelectorAll('section');
-
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                if (scrollY >= (sectionTop - 200)) {
-                    current = section.getAttribute('id');
-                }
-            });
-
-            document.querySelectorAll('.navbar-nav a').forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.classList.add('active');
-                }
-            });
-        });
-
-        // Mobile menu toggle
-        const menuIcon = document.getElementById('menu-icon');
-        const navbar = document.querySelector('.navbar-nav');
-
-        menuIcon.addEventListener('click', () => {
-            navbar.classList.toggle('active');
-            menuIcon.classList.toggle('bx-x');
-        });
-
-        // Form submission
-        document.querySelector('.contact-form').addEventListener('submit', function (e) {
-            e.preventDefault();
-            alert('Thank you for your message! I will get back to you soon.');
-            this.reset();
-        });
-
-        // Scroll animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('animate');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.education-item, .experience-card, .skill-box').forEach(el => {
-            observer.observe(el);
-        });
+        // Safety net: if scripts fail to load (offline CDN, opened via file://), still show the content.
+        setTimeout(function () {
+            if (!document.body.classList.contains('is-loading')) return;
+            document.documentElement.classList.add('reduced-motion');
+            document.body.classList.remove('is-loading');
+            document.getElementById('loader').classList.add('done');
+            document.querySelectorAll('.bar i').forEach(function (b) { b.style.width = b.dataset.width + '%'; });
+        }, 12000);
     </script>
 </body>
 
