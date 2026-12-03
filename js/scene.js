@@ -144,11 +144,13 @@ function roundRect(g, x, y, w, h, r) {
 }
 
 /* ---------- Main factory ---------- */
-export function createScene(canvas, { isMobile = false, reducedMotion = false } = {}) {
-    // Quality settings: start moderate, then lower automatically if the device struggles
+export function createScene(canvas, { isMobile = false, reducedMotion = false, lowGpu = false } = {}) {
+    // Quality settings: start moderate, then lower automatically if the device struggles.
+    // lowGpu = integrated laptop GPU (shares RAM, crashes easily under heavy fill-rate).
     const dpr = window.devicePixelRatio || 1;
-    const lowEnd = isMobile || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
-    let maxPixelRatio = Math.min(dpr, lowEnd ? 1 : 1.25);
+    const lowEnd = lowGpu || isMobile || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+    let maxPixelRatio = Math.min(dpr, lowGpu ? 0.75 : lowEnd ? 1 : 1.25);
+    const minFrameMs = lowGpu ? 1000 / 30 : 0; // integrated GPUs: 30 fps is plenty and halves the load
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: dpr < 1.25 && !lowEnd, powerPreference: 'default', failIfMajorPerformanceCaveat: false });
     renderer.setPixelRatio(maxPixelRatio);
     renderer.setSize(window.innerWidth, window.innerHeight, false);
@@ -183,7 +185,7 @@ export function createScene(canvas, { isMobile = false, reducedMotion = false } 
     const key = new THREE.DirectionalLight(0xffffff, 0.6);
     key.position.set(2, 5, 4);
     key.castShadow = !lowEnd;
-    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.mapSize.set(512, 512);
     key.shadow.camera.left = -3;
     key.shadow.camera.right = 3;
     key.shadow.camera.top = 3;
@@ -302,6 +304,7 @@ export function createScene(canvas, { isMobile = false, reducedMotion = false } 
     };
     const screenMat = new THREE.ShaderMaterial({
         uniforms: screenUniforms,
+        defines: { FBM_OCTAVES: lowEnd ? 2 : 3 }, // fewer noise layers on weak GPUs
         vertexShader: /* glsl */ `
             varying vec2 vUv;
             void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
@@ -311,7 +314,7 @@ export function createScene(canvas, { isMobile = false, reducedMotion = false } 
             uniform vec2 uMouse; uniform sampler2D uCode;
             varying vec2 vUv;
             ${NOISE_GLSL}
-            float fbm(vec3 p){ float a = 0.5, s = 0.0; for(int i=0;i<3;i++){ s += a*snoise(p); p *= 2.02; a *= 0.5; } return s; }
+            float fbm(vec3 p){ float a = 0.5, s = 0.0; for(int i=0;i<FBM_OCTAVES;i++){ s += a*snoise(p); p *= 2.02; a *= 0.5; } return s; }
             void main(){
                 vec2 uv = vUv;
                 vec2 p = (uv - 0.5) * vec2(1.6, 1.0);
@@ -624,7 +627,8 @@ export function createScene(canvas, { isMobile = false, reducedMotion = false } 
                     p.x += cos(uTime * 0.2 + position.z * 0.4) * 0.15;
                     vec4 mv = modelViewMatrix * vec4(p, 1.0);
                     gl_Position = projectionMatrix * mv;
-                    gl_PointSize = uSize * aScale * uPixelRatio / -mv.z;
+                    // capped: a particle passing close to the camera must not cover the screen
+                    gl_PointSize = min(uSize * aScale * uPixelRatio / -mv.z, 24.0 * uPixelRatio);
                     vColor = aColor;
                     vTw = 0.55 + 0.45 * sin(uTime * 1.5 + position.x * 12.0 + position.y * 7.0);
                 }
@@ -646,7 +650,7 @@ export function createScene(canvas, { isMobile = false, reducedMotion = false } 
     /* ---------- Galaxy (spiral, reacts to the mouse) ---------- */
     const galaxy = new THREE.Group();
     scene.add(galaxy);
-    const G_COUNT = lowEnd ? 8000 : 14000;
+    const G_COUNT = lowEnd ? 4500 : 10000;
     const G_RADIUS = 9;
     const G_BRANCHES = 4;
     const gPos = new Float32Array(G_COUNT * 3); // (radius, angle, unused)
@@ -713,7 +717,7 @@ export function createScene(canvas, { isMobile = false, reducedMotion = false } 
                     p.y += push * 0.6;
                     vec4 mv = modelViewMatrix * vec4(p, 1.0);
                     gl_Position = projectionMatrix * mv;
-                    gl_PointSize = uSize * aScale * uPixelRatio * (1.0 + push * 1.5) / -mv.z;
+                    gl_PointSize = min(uSize * aScale * uPixelRatio * (1.0 + push * 1.5) / -mv.z, 24.0 * uPixelRatio);
                     vColor = aColor + vec3(0.5, 0.3, 0.6) * push;
                     vGlow = 1.0 + push;
                 }
@@ -872,7 +876,7 @@ export function createScene(canvas, { isMobile = false, reducedMotion = false } 
     // Watch the frame rate; if the device struggles, lower the quality step by step
     let qLevel = 0, qFrames = 0, qTime = 0, qWarmup = 90;
     function adaptQuality(rawDt) {
-        if (qLevel >= 2 || rawDt > 0.5) return; // ignore tab switches / hitches
+        if (minFrameMs || qLevel >= 2 || rawDt > 0.5) return; // capped fps is already the light setting
         if (qWarmup > 0) { qWarmup--; return; }
         qFrames++;
         qTime += rawDt;
@@ -908,20 +912,23 @@ export function createScene(canvas, { isMobile = false, reducedMotion = false } 
         contextLost = true;
         running = false;
         document.body.classList.add('no-webgl');
+        // remember it, so the next visit starts with the light scene
+        try { localStorage.setItem('portfolio-gpu-crashed', '1'); } catch (err) { /* storage blocked */ }
         console.warn('[portfolio] WebGL context lost — showing fallback');
         window.__portfolioDiagnostic?.(new Error('CONTEXT_LOST'));
     });
-    canvas.addEventListener('webglcontextrestored', () => {
-        contextLost = false;
-        document.body.classList.remove('no-webgl');
-        running = true;
-        clock.getDelta();
-        requestAnimationFrame(frame);
-    });
+    // No restart after a loss: on drivers that cannot reset (many AMD/Intel laptops) a second
+    // loss makes Chrome block WebGL for the whole browser. The photo fallback stays instead.
     let ambientIn = 0;
 
-    function frame() {
+    let lastFrameAt = 0;
+    function frame(now = performance.now()) {
         if (!running) return;
+        if (minFrameMs && now - lastFrameAt < minFrameMs - 1) {
+            requestAnimationFrame(frame);
+            return;
+        }
+        lastFrameAt = now;
         const rawDt = clock.getDelta();
         const dt = Math.min(rawDt, 0.05);
         const t = clock.elapsedTime;

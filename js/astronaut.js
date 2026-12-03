@@ -6,13 +6,13 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
 
-export function initAstronaut(container, { reducedMotion = false } = {}) {
+export function initAstronaut(container, { reducedMotion = false, lowGpu = false } = {}) {
     const canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
     container.appendChild(canvas);
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowGpu, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowGpu ? 1 : 1.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
 

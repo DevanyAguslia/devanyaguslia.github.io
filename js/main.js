@@ -34,22 +34,40 @@ function hideLoader() {
 
 /* ---------- 3D scene ---------- */
 let scene = null;
+
+// Integrated / software GPUs (and any device whose GPU crashed here before) get the light scene.
+function isLowGpu(gl) {
+    try {
+        if (localStorage.getItem('portfolio-gpu-crashed')) return true;
+    } catch (e) { /* storage blocked */ }
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    const name = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+    return /Radeon\(TM\) Graphics|Radeon Graphics|Vega \d|Intel|UHD|Iris|Mali|Adreno|PowerVR|SwiftShader|llvmpipe|Basic Render/i.test(name);
+}
 async function initScene() {
     try {
         if (location.protocol === 'file:') throw new Error('FILE_PROTOCOL');
         const test = document.createElement('canvas');
         const gl = window.WebGLRenderingContext && (test.getContext('webgl2') || test.getContext('webgl'));
         if (!gl) throw new Error('WEBGL_BLOCKED');
+        const lowGpu = isLowGpu(gl);
         gl.getExtension('WEBGL_lose_context')?.loseContext(); // free the test context
         const { createScene } = await import('./scene.js');
-        scene = createScene($('#webgl'), { isMobile, reducedMotion });
+        scene = createScene($('#webgl'), { isMobile, reducedMotion, lowGpu });
         document.body.classList.remove('no-webgl');
-        // astronaut in the Contact section (loaded lazily, renders only while visible)
+        // astronaut in the Contact section: its WebGL context is only created when the
+        // section is about to scroll into view, so two scenes never start up at once
         const astroEl = $('#astronaut');
         if (astroEl) {
-            import('./astronaut.js')
-                .then(({ initAstronaut }) => initAstronaut(astroEl, { reducedMotion }))
-                .catch((err) => console.warn('[portfolio] astronaut disabled:', err));
+            const io = new IntersectionObserver(([entry]) => {
+                if (!entry.isIntersecting) return;
+                io.disconnect();
+                if (document.body.classList.contains('no-webgl')) return; // GPU already dropped 3D
+                import('./astronaut.js')
+                    .then(({ initAstronaut }) => initAstronaut(astroEl, { reducedMotion, lowGpu }))
+                    .catch((err) => console.warn('[portfolio] astronaut disabled:', err));
+            }, { rootMargin: '300px 0px' });
+            io.observe(astroEl);
         }
     } catch (err) {
         console.warn('[portfolio] 3D scene disabled:', err);
