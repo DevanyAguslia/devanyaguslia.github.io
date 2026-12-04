@@ -1046,6 +1046,31 @@ main,
     margin-bottom: 8px;
 }
 
+.exp-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+    color: var(--text-2);
+    font-size: 0.92rem;
+}
+
+.exp-list li {
+    position: relative;
+    padding-left: 18px;
+}
+
+.exp-list li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.6em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--violet-2);
+}
+
 .exp-card[hidden] {
     display: none;
 }
